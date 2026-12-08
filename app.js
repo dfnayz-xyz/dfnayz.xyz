@@ -290,8 +290,8 @@ if (fine) {
 $("#awards").innerHTML = AWARDS.map(([a, y], i) =>
   `<li style="--k:${INKS[(i * 5 + 2) % INKS.length]}"><span>${esc(a)}</span><span>${y}</span><span class="tab"></span></li>`).join("");
 
-/* scale 1–4, remembered per viewer */
-{ let s = "2"; try { s = localStorage.getItem("dfn-scale") || "2"; } catch (e) {}
+/* scale 1–3, starts on 3, remembered per viewer */
+{ let s = "3"; try { s = localStorage.getItem("dfn-scale") || "3"; } catch (e) {}
   if (!["1", "2", "3"].includes(s)) s = "3";
   const set = v => { document.documentElement.dataset.scale = v;
     document.querySelectorAll(".scale button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === v));
