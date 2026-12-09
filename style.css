@@ -123,9 +123,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ribbon styles */
 .ribbon.rs-line{background:transparent!important;color:var(--b)!important;box-shadow:inset 0 2px 0 var(--b),inset 0 -2px 0 var(--b)}
 /* stacked bands (In Conversation poster) */
-.pp-top{position:relative;overflow:hidden;min-height:min(70vh,640px);display:flex;flex-direction:column;padding:16px var(--pad) 0}
+.pp-top{position:relative;overflow:hidden;min-height:min(40vh,360px);display:flex;flex-direction:column;padding:16px var(--pad) 0}
 .pp-top > *:not(.ribbon){position:relative;z-index:1}
-.pp-top .cover-sp{flex:1}
+.pp-top .cover-sp,.u-cover .cover-sp{flex:1;position:relative;min-height:120px;margin:12px 0}
+.cover-sp .ribbon{left:-30%!important;width:160%!important}
+.cover-sp .ribbon[style*="width:85%"]{width:85%!important}
+.cover-sp .ribbon[style*="left:50%"]{left:50%!important}
+.cover-sp .ribbon[style*="left:-35%"]{left:-35%!important}
+.cover-sp .ribbon[style*="left:-10%"]{left:-10%!important}
 .pp-row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:22px}
 .pp-row .sp{flex:1}
 .pp-row a{text-decoration:none}
@@ -179,7 +184,7 @@ aside dd{margin:0}
 
 /* ---------- updates: a feed of printed entries ---------- */
 .updates{background:#fff}
-.u-cover{position:relative;overflow:hidden;min-height:min(56vh,520px);display:flex;flex-direction:column;padding:16px var(--pad) 0;color:var(--t);
+.u-cover{position:relative;overflow:hidden;min-height:min(34vh,320px);display:flex;flex-direction:column;padding:16px var(--pad) 0;color:var(--t);
   background:var(--a)}
 .u-cover > *:not(.ribbon){position:relative;z-index:1}
 .u-cover .cover-sp{flex:1}
@@ -260,8 +265,9 @@ aside dd{margin:0}
   :root[data-scale="2"]{--fs:15px;--k:.85}
   :root[data-scale="3"]{--fs:18px;--k:1}
   .hi{padding-top:12px}
-  .pp-top{min-height:min(52vh,420px)}
-  .u-cover{min-height:min(44vh,360px)}
+  .pp-top{min-height:min(32vh,260px)}
+  .pp-top .cover-sp,.u-cover .cover-sp{min-height:70px}
+  .u-cover{min-height:min(28vh,220px)}
   .pp-line{gap:2px 16px}
   .phead{margin:0 0 14px}
   .entry .arrows{margin-bottom:16px}

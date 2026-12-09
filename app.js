@@ -77,13 +77,13 @@ const ribbonsHTML = (k, words, b, t2, second) => {
   const text = Array(16).fill(words.map(t => `<span>${esc(t)}</span>`).join("")).join("");
   const style = ["", "rs-line"][Math.floor(k / 5) % 2];
   const one = (css, bg, fg, cls = style) => `<i class="ribbon ${cls}" style="${css};--b:${bg};background:${bg};color:${fg}" aria-hidden="true">${text}</i>`;
-  const a = 2 + (k * 3) % 5;  // shallow angles, kept quiet
+  const a = .5 + (k % 4) * .5;  // 0.5–2°, the ribbons live in the gap between title and arrows
   switch (k % 5) {
-    case 0: return one(`top:28%;transform:rotate(-${a}deg)`, b, t2) + one(`top:52%;transform:rotate(${a - 3}deg)`, second, "#000", "quiet");            // crossing
-    case 1: return one(`top:22%;transform:rotate(-${a + 6}deg)`, b, t2) + one(`top:40%;transform:rotate(-${a + 6}deg)`, second, "#000", "quiet");       // parallel
-    case 2: return [0, 1, 2].map(n => one(`top:${30 + n * 12}%;left:-10%;transform-origin:0 50%;transform:rotate(${(n - 1) * (a + 4)}deg)`, n === 1 ? second : b, n === 1 ? "#000" : t2, n === 1 ? "quiet" : style)).join(""); // fan
-    case 3: return one(`top:44%;left:-35%;width:85%;transform-origin:100% 50%;transform:rotate(${a + 10}deg)`, b, t2) + one(`top:44%;left:50%;width:85%;transform-origin:0 50%;transform:rotate(-${a + 10}deg)`, second, "#000", "quiet"); // folded V
-    default: return one(`top:-10%;left:auto;right:12%;width:140%;transform-origin:100% 0;transform:rotate(-${60 + a}deg)`, b, t2) + one(`top:58%;transform:rotate(-${a - 2}deg)`, second, "#000", "quiet"); // steep
+    case 0: return one(`top:22%;transform:rotate(-${a}deg)`, b, t2) + one(`top:58%;transform:rotate(${a}deg)`, second, "#000", "quiet");            // crossing
+    case 1: return one(`top:22%;transform:rotate(-${a + 1}deg)`, b, t2) + one(`top:56%;transform:rotate(-${a + 1}deg)`, second, "#000", "quiet");   // parallel
+    case 2: return [0, 1, 2].map(n => one(`top:40%;left:-10%;transform-origin:0 50%;transform:rotate(${(n - 1) * (a + 1)}deg)`, n === 1 ? second : b, n === 1 ? "#000" : t2, n === 1 ? "quiet" : style)).join(""); // fan
+    case 3: return one(`top:40%;left:-35%;width:85%;transform-origin:100% 50%;transform:rotate(${a + 2}deg)`, b, t2) + one(`top:40%;left:50%;width:85%;transform-origin:0 50%;transform:rotate(-${a + 2}deg)`, second, "#000", "quiet"); // folded V
+    default: return one(`top:40%;transform:rotate(-${a}deg)`, b, t2);  // single band
   }
 };
 
@@ -124,14 +124,13 @@ const renderProject = w => {
   page.setAttribute("style", `${themeVars(w)};${arrowVars(k, SIZES[k % SIZES.length])}`);
   page.innerHTML = `
     <header class="pp-top">
-      ${ribbonsHTML(k, words, w.b, fgOn(w.b), second)}
       <div class="pp-row">
         <a class="on-b" href="#works">← Index</a>
         <span class="sp"></span>
         <span class="fig">Fig. ${pad2(w.no)}</span><span>${w.year}</span>
       </div>
       <h1 class="pp-title"><span class="on-b">${esc(w.title)}</span></h1>
-      <span class="cover-sp"></span>
+      <span class="cover-sp">${ribbonsHTML(k, words, w.b, fgOn(w.b), second)}</span>
       <div class="arrows" aria-hidden="true"></div>
       <div class="pp-line"><span>${esc(w.ctx || "Independent")}</span>${w.made ? `<span>${esc(w.made)}</span>` : ""}<span>${media.length} ${media.length === 1 ? "image" : "images"}</span></div>
     </header>
@@ -255,9 +254,8 @@ if (fine) {
   const words = ["Updates", `${Math.min(...years)}–${Math.max(...years)}`, `${N} entries`, "posters, events, research, prints"];
   const ribbon = Array(12).fill(words.map(t => `<span>${esc(t)}</span>`).join("")).join("");
   const cover = `<header class="u-cover" style="${vars(INK.silver, INK.pink)};${arrowVars(3, 46)}">
-      ${ribbonsHTML(3, words, INK.pink, "#000", INK.orange)}
       <div class="pp-row"><span class="on-b">Updates</span><span class="sp"></span><span>${N} entries</span></div>
-      <span class="cover-sp"></span>
+      <span class="cover-sp">${ribbonsHTML(3, words, INK.pink, "#000", INK.orange)}</span>
       <div class="arrows" aria-hidden="true"></div>
       <div class="pp-line"><span>Posters up, events, research, prints in progress</span><span>${Math.min(...years)}–${Math.max(...years)}</span></div>
     </header>`;
