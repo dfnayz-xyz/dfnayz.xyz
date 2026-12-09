@@ -122,7 +122,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ribbon span{margin-right:2.4em}
 /* ribbon styles */
 .ribbon.rs-line{background:transparent!important;color:var(--b)!important;box-shadow:inset 0 2px 0 var(--b),inset 0 -2px 0 var(--b)}
-.ribbon.rs-stripe{background:repeating-linear-gradient(90deg,var(--b) 0 18px,color-mix(in srgb,var(--b) 70%,#fff) 18px 22px)!important}
 /* stacked bands (In Conversation poster) */
 .pp-top{position:relative;overflow:hidden;min-height:min(70vh,640px);display:flex;flex-direction:column;padding:16px var(--pad) 0}
 .pp-top > *:not(.ribbon){position:relative;z-index:1}
@@ -266,10 +265,16 @@ aside dd{margin:0}
   .pp-line{gap:2px 16px}
   .phead{margin:0 0 14px}
   .entry .arrows{margin-bottom:16px}
-  .ribbon{padding:4px 0 3px!important}
+  .ribbon{padding:1px 0 0!important;font-size:11px!important}
 }
 @media (max-width:480px){.clock{display:none}.nav nav{gap:14px}}
 @media (prefers-reduced-motion:reduce){.peek{transition:none}}
 
 .pinfo dd a,aside dd a,.entry aside a{text-decoration:underline;text-underline-offset:3px}
 .entry h2 a.on-b{text-decoration:none}
+
+/* low-key ribbons: small type, thin, the second one faded */
+.project .ribbon,.u-cover .ribbon,.entry .ribbon{font-size:13px;letter-spacing:.02em;padding:2px 0 1px}
+.ribbon span{margin-right:3em}
+.ribbon.quiet{opacity:.5}
+.ribbon.rs-line{box-shadow:inset 0 1px 0 var(--b),inset 0 -1px 0 var(--b)}

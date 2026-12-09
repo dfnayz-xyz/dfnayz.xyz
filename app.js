@@ -75,15 +75,15 @@ const SIZES = [54, 40, 64, 48, 34, 58];
 // five ways to lay the ribbons across a cover
 const ribbonsHTML = (k, words, b, t2, second) => {
   const text = Array(16).fill(words.map(t => `<span>${esc(t)}</span>`).join("")).join("");
-  const style = ["", "rs-line", "rs-stripe"][Math.floor(k / 5) % 3];
+  const style = ["", "rs-line"][Math.floor(k / 5) % 2];
   const one = (css, bg, fg, cls = style) => `<i class="ribbon ${cls}" style="${css};--b:${bg};background:${bg};color:${fg}" aria-hidden="true">${text}</i>`;
-  const a = 6 + (k * 7) % 12;
+  const a = 2 + (k * 3) % 5;  // shallow angles, kept quiet
   switch (k % 5) {
-    case 0: return one(`top:28%;transform:rotate(-${a}deg)`, b, t2) + one(`top:52%;transform:rotate(${a - 3}deg)`, second, "#000", "");            // crossing
-    case 1: return one(`top:22%;transform:rotate(-${a + 6}deg)`, b, t2) + one(`top:40%;transform:rotate(-${a + 6}deg)`, second, "#000", "");       // parallel
-    case 2: return [0, 1, 2].map(n => one(`top:${30 + n * 12}%;left:-10%;transform-origin:0 50%;transform:rotate(${(n - 1) * (a + 4)}deg)`, n === 1 ? second : b, n === 1 ? "#000" : t2, n === 1 ? "" : style)).join(""); // fan
-    case 3: return one(`top:44%;left:-35%;width:85%;transform-origin:100% 50%;transform:rotate(${a + 10}deg)`, b, t2) + one(`top:44%;left:50%;width:85%;transform-origin:0 50%;transform:rotate(-${a + 10}deg)`, second, "#000", ""); // folded V
-    default: return one(`top:-10%;left:auto;right:12%;width:140%;transform-origin:100% 0;transform:rotate(-${66 + a}deg)`, b, t2) + one(`top:58%;transform:rotate(-${a - 2}deg)`, second, "#000", ""); // steep
+    case 0: return one(`top:28%;transform:rotate(-${a}deg)`, b, t2) + one(`top:52%;transform:rotate(${a - 3}deg)`, second, "#000", "quiet");            // crossing
+    case 1: return one(`top:22%;transform:rotate(-${a + 6}deg)`, b, t2) + one(`top:40%;transform:rotate(-${a + 6}deg)`, second, "#000", "quiet");       // parallel
+    case 2: return [0, 1, 2].map(n => one(`top:${30 + n * 12}%;left:-10%;transform-origin:0 50%;transform:rotate(${(n - 1) * (a + 4)}deg)`, n === 1 ? second : b, n === 1 ? "#000" : t2, n === 1 ? "quiet" : style)).join(""); // fan
+    case 3: return one(`top:44%;left:-35%;width:85%;transform-origin:100% 50%;transform:rotate(${a + 10}deg)`, b, t2) + one(`top:44%;left:50%;width:85%;transform-origin:0 50%;transform:rotate(-${a + 10}deg)`, second, "#000", "quiet"); // folded V
+    default: return one(`top:-10%;left:auto;right:12%;width:140%;transform-origin:100% 0;transform:rotate(-${60 + a}deg)`, b, t2) + one(`top:58%;transform:rotate(-${a - 2}deg)`, second, "#000", "quiet"); // steep
   }
 };
 
@@ -119,7 +119,7 @@ const renderProject = w => {
   const prev = WORKS[(i - 1 + WORKS.length) % WORKS.length], next = WORKS[(i + 1) % WORKS.length];
   const media = mediaOf(w);
   const k = WORKS.indexOf(w);
-  const words = [w.title, `No. ${pad2(w.no)}`, w.year, w.ctx || "", "dfnayz.xyz"].filter(Boolean);
+  const words = [w.title, `No. ${pad2(w.no)}`, w.year, w.ctx || ""].filter(Boolean);
   const second = color2(w);
   page.setAttribute("style", `${themeVars(w)};${arrowVars(k, SIZES[k % SIZES.length])}`);
   page.innerHTML = `
@@ -252,7 +252,7 @@ if (fine) {
 {
   const vars = (x, y) => `--a:${x};--b:${y};--t:${fgOn(x)};--t2:${fgOn(y)}`;
   const N = UPDATES.length, years = UPDATES.map(u => u[2]);
-  const words = ["Updates", `${Math.min(...years)}–${Math.max(...years)}`, `${N} entries`, "posters, events, research, prints", "dfnayz.xyz"];
+  const words = ["Updates", `${Math.min(...years)}–${Math.max(...years)}`, `${N} entries`, "posters, events, research, prints"];
   const ribbon = Array(12).fill(words.map(t => `<span>${esc(t)}</span>`).join("")).join("");
   const cover = `<header class="u-cover" style="${vars(INK.silver, INK.pink)};${arrowVars(3, 46)}">
       ${ribbonsHTML(3, words, INK.pink, "#000", INK.orange)}
@@ -264,8 +264,8 @@ if (fine) {
   const entries = UPDATES.map(([t, kind, y, m, link, text], i) => {
     const [pa, pb] = UPDATE_PRINT[(i + 1) % UPDATE_PRINT.length];
     const no = pad2(N - i);
-    const tstyle = ["", "rs-line", "rs-stripe"][i % 3];
-    const tape = i % 3 === 1 || i % 5 === 3 ? `<i class="ribbon ${tstyle}" style="top:${68 + (i * 7) % 18}%;transform:rotate(${i % 2 ? -(4 + i % 6) : 3 + i % 7}deg);--b:${INK[pb]};background:${INK[pb]};color:${fgOn(INK[pb])}" aria-hidden="true">${Array(16).fill(`<span>${esc(t)}</span><span>No. ${no}</span><span>${y}</span>`).join("")}</i>` : "";
+    const tstyle = ["", "rs-line"][i % 2];
+    const tape = i % 3 === 1 || i % 5 === 3 ? `<i class="ribbon ${tstyle}" style="top:${68 + (i * 7) % 18}%;transform:rotate(${i % 2 ? -(2 + i % 4) : 2 + i % 4}deg);--b:${INK[pb]};background:${INK[pb]};color:${fgOn(INK[pb])}" aria-hidden="true">${Array(16).fill(`<span>${esc(t)}</span><span>No. ${no}</span><span>${y}</span>`).join("")}</i>` : "";
     const lead = `<div class="arrows${i % 2 ? " back" : ""}" aria-hidden="true"></div>`;
     const tag = isVid(m) ? `<video src="${esc(src(m))}" autoplay muted loop playsinline></video>` : `<img src="${esc(src(m))}" alt="${esc(t)}" loading="lazy">`;
     const media = m ? `<div class="e-media">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${tag}</a>` : tag}</div>` : "<div></div>";
